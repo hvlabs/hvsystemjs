@@ -12,7 +12,7 @@ extensions = [
 
 [[task]]
 name = 'build'
-deps = ['dist/system.js', 'dist/system.min.js', 'dist/s.js', 'dist/s.min.js', 'dist/system-node.cjs', 'dist/extras/*.js']
+deps = ['dist/system.js', 'dist/system.min.js', 'dist/s.js', 'dist/s.min.js', 'dist/system-node.cjs', 'dist/extras/*.js', 'dist/hvsystemjs.js', 'dist/hvsystemjs.min.js']
 
 [[task]]
 target = 'dist/system.js'
@@ -121,3 +121,29 @@ run = 'mocha -b test/import-map.mjs test/system-core.mjs test/url-resolution.mjs
 name = 'test:node'
 deps = ['dist/system-node.cjs', 'npm:install']
 run = 'mocha --timeout 5000 -b test/system-node.mjs'
+
+[[task]]
+target = 'dist/hvsystemjs.js'
+deps = ['dist/s.js', 'rename-scaffold.js']
+run = 'node inject-s.js'
+
+[[task]]
+target = 'dist/hvsystemjs.min.js'
+dep = 'dist/hvsystemjs.js'
+template = 'terser'
+[task.template-options]
+source-map = true
+ecma = 5
+keep_classnames = false
+keep_fnames = false
+safari10 = true
+toplevel = true
+[task.template-options.mangle]
+eval = true
+[task.template-options.compress]
+arguments = true
+hoist_funs = true
+keep_fargs = false
+pure_getters = true
+passes = 2
+unsafe = false
